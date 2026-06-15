@@ -1,0 +1,142 @@
+<nav class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
+
+    <!-- Logo -->
+    <a href="/" class="text-xl sm:text-2xl font-extrabold tracking-tight text-teal-700">
+      StayFinder
+    </a>
+
+    <!-- Search (Desktop Only) -->
+    <!-- <div class="hidden lg:flex">
+      <form class="flex items-center">
+        <div class="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm transition hover:shadow-md">
+          <input type="text" placeholder="Search destinations, stays, villas..." class="w-72 xl:w-80 bg-transparent text-sm outline-none placeholder:text-slate-400" />
+
+          <button type="submit" class="flex h-9 w-9 items-center justify-center rounded-full bg-teal-700 text-white transition hover:bg-teal-800">
+            🔍
+          </button>
+        </div>
+      </form>
+    </div> -->
+
+    <!-- Desktop Navigation -->
+    <div class="hidden md:flex items-center gap-4 lg:gap-6">
+
+      <% if(isLoggedIn){ %>
+
+      <% if(typeof user !== 'undefined' && user && user.userType === 'guest'){ %>
+      <a href="/" class="text-sm font-medium text-slate-700 hover:text-teal-700">
+        Home
+      </a>
+
+      <a href="/explore" class="text-sm font-medium text-slate-700 hover:text-teal-700">
+        Explore
+      </a>
+
+      <a href="/favourites" class="text-sm font-medium text-slate-700 hover:text-teal-700">
+        Favourites
+      </a>
+
+      <a href="/bookings" class="text-sm font-medium text-slate-700 hover:text-teal-700">
+        Bookings
+      </a>
+
+      <% } else { %>
+
+      <a href="/host/host-home" class="text-sm font-medium text-slate-700 hover:text-teal-700">
+        Host Home
+      </a>
+      <a href="/host/add-home" class="text-sm font-medium text-slate-700 hover:text-teal-700">
+        Add Home
+      </a>
+
+      <% } %>
+
+      <% } %>
+
+      <% if(!isLoggedIn){ %>
+      <a href="/signup" class="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:border-rose-700 hover:text-rose-700">
+        Signup
+      </a>
+      <% } %>
+
+      <a href="<%= isLoggedIn ? '/logout' : '/login' %>" class="rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:border-yellow-700 hover:text-yellow-700">
+        <%= !isLoggedIn ? 'Sign In' : 'Logout' %>
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-btn" class="md:hidden rounded-lg p-2 text-slate-700 hover:bg-slate-100">
+      ☰
+    </button>
+
+  </div>
+
+  <!-- Mobile Menu -->
+
+  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white md:hidden">
+
+    <!-- Mobile Search -->
+    <div class="p-4">
+      <form>
+        <div class="flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2">
+          <input type="text" placeholder="Search..." class="flex-1 bg-transparent text-sm outline-none">
+          <button type="submit">🔍</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="flex flex-col px-4 pb-4">
+
+      <a href="/" class="rounded-xl px-3 py-3 text-slate-700 hover:bg-slate-50">
+        Home
+      </a>
+
+      <% if(isLoggedIn){ %>
+      <%if(user && user.userType === 'guest'){%>
+      <a href="/explore" class="rounded-xl px-3 py-3 text-slate-700 hover:bg-slate-50">
+        explore
+      </a>
+
+      <a href="/favourites" class="rounded-xl px-3 py-3 text-slate-700 hover:bg-slate-50">
+        Favourites
+      </a>
+
+      <a href="/bookings" class="rounded-xl px-3 py-3 text-slate-700 hover:bg-slate-50">
+        Bookings
+      </a>
+      <%} else{%>
+      <a href="/host/host-home" class="rounded-xl px-3 py-3 text-slate-700 hover:bg-slate-50">
+        Host home
+      </a>
+
+      <a href="/host/add-home" class="rounded-xl px-3 py-3 text-slate-700 hover:bg-slate-50">
+        Add home
+      </a>
+
+      <%}%>
+      
+      <% } %>
+
+      <% if(!isLoggedIn){ %>
+      <a href="/signup" class="mt-2 rounded-xl px-3 py-3 bg-rose-700 text-center font-medium text-white hover:bg-rose-800">
+        Signup
+      </a>
+      <% } %>
+
+      <a href="<%= isLoggedIn ? '/logout' : '/login' %>" class="mt-2 rounded-xl bg-teal-700 px-3 py-3 text-center font-medium text-white hover:bg-teal-800">
+        <%= !isLoggedIn ? 'Sign In' : 'Logout' %>
+      </a>
+
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>

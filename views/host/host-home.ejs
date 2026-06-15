@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('../partials/head') %>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+
+  <main class="w-full flex-grow">
+    <div class="mx-auto w-full max-w-[1400px] px-6">
+      <!-- Hero -->
+      <%- include('../partials/header-container',{
+          headerTitle : "My Properties",
+          headerDesc : " Manage all your listed properties from one place. View property details, update information, track availability, and keep your listings ready for guests."
+        }) %>
+
+      <!-- Filter -->
+      <%- include('../partials/property-filter') %>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Properties Grid -->
+        <div class="flex flex-wrap justify-center gap-6">
+          <% homeList.forEach(home => { %>
+          <%- include('../partials/house-card', {
+                home,
+                role: "host"
+              }) %>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+
+
+    <%- include('../partials/footer') %>
+</body>
+
+</html>

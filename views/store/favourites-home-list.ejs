@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <%- include('../partials/head') %>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+
+  <!-- Hero -->
+  <div class="max-w-8xl">
+    <%- include('../partials/header-container',{
+    headerTitle : "My Favourites",
+    headerDesc : "Properties you've saved for future trips."
+  }) %>
+  </div>
+
+
+  <!-- Property Filters -->
+  <%- include('../partials/Property-filter') %>
+
+
+  <!-- Cards -->
+  <section class="py-6 w-full">
+    <div class="flex justify-center items-center flex-wrap gap-3 w-full">
+      <% favouriteHome.forEach( home =>{ %>
+      <div class="group w-[320px] cursor-pointer border-1 border-gray-300 rounded-2xl p-2">
+        <!-- Image -->
+        <div class="overflow-hidden rounded-2xl shadow-sm">
+          <img src="<%=home.image%>" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300" />
+        </div>
+
+        <!-- Content -->
+        <div class="pt-3">
+          <!-- Title + Rating -->
+          <div class="flex justify-between items-start">
+            <h3 class="font-semibold text-gray-900 text-sm">
+              <%=home.propertyTitle %>
+            </h3>
+
+            <div class="flex items-center gap-1 text-sm">
+              <span>⭐</span>
+              <span>4.9</span>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center flex-wrap">
+            <!-- Location -->
+            <p class="text-sm text-gray-500 mt-1">
+              <%=home.city %>, <%=home.country%>
+            </p>
+
+            <!-- No of guest -->
+            <p class="text-sm text-gray-500"><%=home.guests %> guests</p>
+          </div>
+
+          <!-- Price -->
+          <p class="mt-2 text-sm">
+            <span class="font-bold text-gray-900"> ₹<%=home.price %> </span>
+            <span class="text-gray-500"> / night </span>
+          </p>
+
+          <div class="mt-5 flex flex-col gap-3">
+            <a href="/home/<%= home._id %>" class="w-full rounded-xl bg-teal-700 px-4 py-3 text-center font-semibold text-white shadow-sm transition-all duration-300 hover:bg-teal-800 hover:shadow-md">
+              View Details
+            </a>
+
+            <%- include('../partials/remove-favorites-btn', { home:home }) %>
+          </div>
+        </div>
+      </div>
+
+      <%})%>
+    </div>
+  </section>
+
+  <%- include('../partials/footer')%>
+</body>
+
+</html>

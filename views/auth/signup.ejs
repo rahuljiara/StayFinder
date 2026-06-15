@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('../partials/head') %>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+
+  <section class="flex min-h-screen items-center justify-center bg-slate-50 px-6 py-10">
+    <form action="/signup" method="POST" class="w-full max-w-2xl rounded-3xl border border-slate-200 bg-white p-10 shadow-xl shadow-slate-100">
+
+      <!-- Header -->
+      <div class="mb-8 text-center">
+        <h2 class="text-3xl font-bold text-teal-800">Sign Up!</h2>
+        <p class="mt-2 text-sm text-slate-500">
+          Create your new account
+        </p>
+      </div>
+
+      <!-- error container -->
+      <%-include('../partials/form-error-container')%>
+
+      <div class="space-y-5">
+ 
+        <!-- Full Name -->
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <!-- First Name -->
+          <div>
+            <label for="firstName" class="mb-2 block text-sm font-medium text-slate-700">
+              First Name
+            </label>
+            <input type="text" id="firstName" name="firstName" placeholder="John" required value="<%= oldInput.firstName ? oldInput.firstName : '' %>" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-900 transition focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none">
+          </div>
+
+          <!-- Last Name -->
+          <div>
+            <label for="lastName" class="mb-2 block text-sm font-medium text-slate-700">
+              Last Name
+            </label>
+            <input type="text" id="lastName" name="lastName" placeholder="Doe" required value="<%= oldInput.lastName ? oldInput.lastName : '' %>" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-900 transition focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="mb-2 block text-sm font-medium text-slate-700">
+            Email Address
+          </label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" value="<%= oldInput.email ? oldInput.email : '' %>" required class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-900 transition focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none">
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="mb-2 block text-sm font-medium text-slate-700">
+            Password
+          </label>
+          <input type="password" id="password" name="password" placeholder="Create a password" value="<%= oldInput.password ? oldInput.password : '' %>" required class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-900 transition focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none">
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+          <label for="confirmPassword" class="mb-2 block text-sm font-medium text-slate-700">
+            Confirm Password
+          </label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-900 transition focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none">
+        </div>
+
+        <!-- User Type -->
+        <div>
+          <label class="mb-3 block text-sm font-medium text-slate-700">
+            User Type
+          </label>
+
+          <!-- <%= oldInput?.userType === "guest" ? "checked" : "" %> & <%= oldInput?.userType === "host" ? "checked" : "" %> -->
+
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-slate-300 px-4 py-3 transition hover:border-teal-600">
+              <input type="radio" name="userType" value="guest" required checked="<%= oldInput.userType === "guest" %>" h-4 w-4 text-teal-700 focus:ring-teal-500">
+              <span class="font-medium text-slate-700">Guest</span>
+            </label>
+
+            <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-slate-300 px-4 py-3 transition hover:border-teal-600">
+              <input type="radio" name="userType" value="host" required checked="<%= oldInput.userType === "host" %>" class="h-4 w-4 text-teal-700 focus:ring-teal-500">
+              <span class="font-medium text-slate-700">Host</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div>
+          <label class="flex items-start gap-3 text-sm text-slate-600">
+            <input type="checkbox" name="terms" required <%= oldInput.terms === "on" ? "checked" : "" %> class="mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-500">
+            <span>
+              I agree to the
+              <a href="/terms" class="font-medium text-teal-700 hover:text-teal-800">
+                Terms & Conditions
+              </a>
+            </span>
+          </label>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="w-full rounded-2xl bg-teal-700 py-3.5 text-base font-semibold text-white transition hover:bg-teal-800 focus:ring-4 focus:ring-teal-200 focus:outline-none">
+          Create Account
+        </button>
+
+      </div>
+
+      <!-- Footer -->
+      <p class="mt-6 text-center text-sm text-slate-500 cursor-pointer">
+        Already have an account?
+        <a href="/login" class="font-semibold text-teal-700 hover:text-teal-800">
+          Sign In
+        </a>
+      </p>
+
+    </form>
+  </section>
+
+  <%- include('../partials/footer') %>
+
+
+  <script>
+    const errorBox = document.getElementById('error-box');
+
+    if (errorBox) {
+      setTimeout(() => {
+        errorBox.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+
+</html>

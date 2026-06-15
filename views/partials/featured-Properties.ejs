@@ -1,0 +1,20 @@
+<!-- Featured Properties -->
+<section class="w-full py-16">
+  <div class="mb-8 flex items-center justify-between">
+    <h2 class="text-3xl font-bold text-slate-800">Featured Properties</h2>
+
+    <a href="/explore" class="font-medium text-teal-700"> View All → </a>
+  </div>
+
+  <div class="flex flex-wrap justify-center items-center gap-4">
+    <% homeList.forEach(home=>{ %>
+    <% if(home.isFeatured) { %>
+    <%- include('house-card', {
+      home:home,
+      role:"user"
+    
+    }) %>
+    <% }%>
+    <% }) %>
+  </div>
+</section>

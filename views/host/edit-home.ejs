@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('../partials/head') %>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+
+  <!-- Header -->
+  <div class="w-full mx-auto px-10">
+
+
+    <!-- extract title and description based on editing flag passing from the controlle. 
+        if editing is true then title & desc should be edit you home else add you home
+    -->
+    <%
+      const title = editing ? "Edit your home" : "Add your home";
+      const desc = editing ? "Update your property details including pricing, photos, availability, and description to keep your listing accurate and attractive for guests." : "List your property by providing details such as location, pricing, photos, and availability so guests can discover and book your space easily." ;
+    %>
+
+    <%- include('../partials/header-container', {
+      headerTitle: title,
+      headerDesc: desc
+    }) %>
+  </div>
+
+  <section class="min-h-screen bg-slate-50 py-12">
+    <div class="mx-auto max-w-5xl px-6">
+      <!-- create multipart form -->
+      <form action="/host/<%=editing ? "edit-home" : "add-home" %>" method="POST" enctype="multipart/form-data" class="space-y-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-lg shadow-slate-100">
+
+        <!-- Passing id to identify the changes of particular home -->
+        <input type="hidden" name="_id" id="_id" value="<%=editing ? home._id : '' %>">
+
+        <!-- Property Information -->
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8">
+          <div class="mb-6 flex items-center gap-3">
+            <div class="h-3 w-3 rounded-full bg-amber-500"></div>
+
+            <h2 class="text-xl font-semibold text-slate-800">
+              Property Information
+            </h2>
+          </div>
+
+
+
+          <div class="space-y-5">
+            <input type="text" id="propertyTitle" name="propertyTitle" value="<%=editing ? home.propertyTitle : '' %>" placeholder="Luxury Beach Villa" required class="w-full rounded-2xl border border-slate-200 px-4 py-3 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+
+            <select id="propertyType" name="propertyType" value="<%=editing ? home.propertyType : '' %>" required class="w-full rounded-2xl border border-slate-200 px-4 py-3 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none">
+              <optgroup label="Homes">
+                <option>Apartment</option>
+                <option>House</option>
+                <option>Villa</option>
+                <option>Studio</option>
+                <option>Condo</option>
+                <option>Townhouse</option>
+                <option>Penthouse</option>
+              </optgroup>
+
+              <optgroup label="Rooms">
+                <option>Private Room</option>
+                <option>Shared Room</option>
+                <option>Guest House</option>
+                <option>Homestay</option>
+              </optgroup>
+
+              <optgroup label="Hotels & Hospitality">
+                <option>Hotel</option>
+                <option>Resort</option>
+                <option>Inn</option>
+                <option>Hostel</option>
+                <option>Serviced Apartment</option>
+              </optgroup>
+
+              <optgroup label="Unique Stays">
+                <option>Treehouse</option>
+                <option>Tiny House</option>
+                <option>Houseboat</option>
+                <option>Farm Stay</option>
+                <option>Cabin</option>
+                <option>Cottage</option>
+                <option>Glamping Tent</option>
+                <option>RV / Camper</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8">
+          <div class="mb-6 flex items-center gap-3">
+            <div class="h-3 w-3 rounded-full bg-amber-500"></div>
+
+            <h2 class="text-xl font-semibold text-slate-800">Location</h2>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-3">
+            <input type="text" id="country" name="country" value="<%=editing ? home.country : '' %>" placeholder="Country" required class="rounded-2xl border border-slate-200 px-4 py-3 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+
+            <input type="text" id="state" name="state" value="<%=editing ? home.state : '' %>" placeholder="State" required class="rounded-2xl border border-slate-200 px-4 py-3 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+
+            <input type="text" id="city" name="city" value="<%=editing ? home.city : '' %>" placeholder="City" required class="rounded-2xl border border-slate-200 px-4 py-3 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+          </div>
+
+          <textarea id="fullAddress" name="fullAddress" rows="3" placeholder="Full Address" required class="mt-4 w-full rounded-2xl border border-slate-200 px-4 py-3 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none"><%=editing ? home.fullAddress : '' %></textarea>
+
+          <input type="text" id="nearbyLandmark" name="nearbyLandmark" value="<%=editing ? home.nearbyLandmark : '' %>" required placeholder="Near XYZ Place" class="mt-4 w-full rounded-2xl border border-slate-200 px-4 py-3 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+        </div>
+
+        <!-- Property Details -->
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8">
+          <div class="mb-6 flex items-center gap-3">
+            <div class="h-3 w-3 rounded-full bg-amber-500"></div>
+
+            <h2 class="text-xl font-semibold text-slate-800">
+              Property Details
+            </h2>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-4">
+            <input type="number" id="guests" name="guests" value="<%=editing ? home.guests : '' %>" placeholder="Guests" required class="rounded-2xl border border-slate-200 px-4 py-3" />
+
+            <input type="number" id="bedrooms" name="bedrooms" value="<%=editing ? home.bedrooms : '' %>" placeholder="Bedrooms" required class="rounded-2xl border border-slate-200 px-4 py-3" />
+
+            <input type="number" id="beds" name="beds" value="<%=editing ? home.beds : '' %>" placeholder="Beds" required class="rounded-2xl border border-slate-200 px-4 py-3" />
+
+            <input type="number" id="bathrooms" name="bathrooms" value="<%=editing ? home.bathrooms : '' %>" placeholder="Bathrooms" required class="rounded-2xl border border-slate-200 px-4 py-3" />
+          </div>
+        </div>
+
+        <!-- Amenities -->
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8">
+          <div class="mb-6 flex items-center gap-3">
+            <div class="h-3 w-3 rounded-full bg-amber-500"></div>
+
+            <h2 class="text-xl font-semibold text-slate-800">Amenities</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+            <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+              <input type="checkbox" id="wifi" name="amenities" value="WiFi" <%= editing && home.amenities.includes('WiFi') ? 'checked' : '' %> class="accent-teal-700" />
+              WiFi
+            </label>
+
+            <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+              <input type="checkbox" id="pool" name="amenities" value="Pool" <%= editing && home.amenities.includes('Pool') ? 'checked' : '' %> class="accent-teal-700" />
+              Pool
+            </label>
+
+            <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+              <input type="checkbox" id="parking" name="amenities" value="Parking" <%= editing && home.amenities.includes('Parking') ? 'checked' : '' %> class="accent-teal-700" />
+              Parking
+            </label>
+
+            <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+              <input type="checkbox" id="kitchen" name="amenities" value="Kitchen" <%= editing && home.amenities.includes('Kitchen') ? 'checked' : '' %> class="accent-teal-700" />
+              Kitchen
+            </label>
+
+            <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+              <input type="checkbox" id="ac" name="amenities" value="AC" <%= editing && home.amenities.includes('AC') ? 'checked' : '' %> class="accent-teal-700" />
+              AC
+            </label>
+
+            <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+              <input type="checkbox" id="tv" name="amenities" value="TV" <%= editing && home.amenities.includes('TV') ? 'checked' : '' %> class="accent-teal-700" />
+              TV
+            </label>
+
+            <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+              <input type="checkbox" id="gym" name="amenities" value="Gym" <%= editing && home.amenities.includes('Gym') ? 'checked' : '' %> class="accent-teal-700" />
+              Gym
+            </label>
+
+            <label class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
+              <input type="checkbox" id="petFriendly" name="amenities" value="Pet Friendly" <%= editing && home.amenities.includes('Pet Friendly') ? 'checked' : '' %> class="accent-teal-700" />
+              Pet Friendly
+            </label>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8">
+          <div class="mb-6 flex items-center gap-3">
+            <div class="h-3 w-3 rounded-full bg-amber-500"></div>
+
+            <h2 class="text-xl font-semibold text-slate-800">Pricing</h2>
+          </div>
+
+          <div class="relative">
+            <span class="absolute top-1/2 left-4 -translate-y-1/2 text-slate-500">
+              ₹
+            </span>
+
+            <input type="number" id="price" name="price" value="<%=editing ? home.price : '' %>" placeholder=" 5000" required class="w-full rounded-2xl border border-slate-200 py-3 pr-4 pl-10 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8">
+          <div class="mb-6 flex items-center gap-3">
+            <div class="h-3 w-3 rounded-full bg-amber-500"></div>
+
+            <h2 class="text-xl font-semibold text-slate-800">Description</h2>
+          </div>
+
+          <textarea id="description" name="description" rows=" 6" placeholder="Describe your property..." required class="w-full rounded-2xl border border-slate-200 px-4 py-3 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none"><%=editing ? home.description : '' %></textarea>
+        </div>
+
+        <!-- Property Image -->
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-8">
+          <div class="mb-6 flex items-center gap-3">
+            <div class="h-3 w-3 rounded-full bg-amber-500"></div>
+
+            <h2 class="text-xl font-semibold text-slate-800">
+              Property Image
+            </h2>
+          </div>
+
+          <input type="file" accept="image/*" id="image" name="image" <%=editing? "''" : "required" %> class="w-full rounded-2xl border border-slate-200 px-4 py-3 focus:border-teal-700 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="w-full rounded-2xl bg-teal-700 py-4 text-lg font-semibold text-white shadow-lg shadow-teal-700/20 transition hover:bg-teal-800">
+          <!-- Changing button value -->
+          <%=editing? "Update Home" : "Add Home" %>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <%- include('../partials/footer') %>
+</body>
+
+</html>

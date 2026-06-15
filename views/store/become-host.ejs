@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('../partials/head') %>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+
+  <!-- Hero -->
+  <section class="py-24">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid items-center gap-16 lg:grid-cols-2">
+        <div>
+          <span class="rounded-full bg-teal-100 px-4 py-2 text-sm font-medium text-teal-700">
+            Host with StayFinder
+          </span>
+
+          <h1 class="mt-6 text-5xl font-bold leading-tight text-slate-800">
+            Turn your property into income.
+          </h1>
+
+          <p class="mt-6 text-lg text-slate-500">
+            List your apartment, villa, cabin, farmhouse, or beach house and
+            connect with travelers looking for unique stays.
+          </p>
+
+          <div class="mt-8 flex gap-4">
+            <button class="rounded-xl bg-teal-700 px-8 py-4 font-semibold text-white transition hover:bg-teal-800">
+              <a href="/signup">Start Hosting</a>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6" alt="Host Property" class="h-[500px] w-full rounded-3xl object-cover shadow-xl" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="bg-slate-50 py-24">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mb-16 text-center">
+        <span class="rounded-full bg-teal-100 px-4 py-2 text-sm font-medium text-teal-700">
+          Host Benefits
+        </span>
+
+        <h2 class="mt-4 text-4xl font-bold text-slate-900">
+          Why host with us?
+        </h2>
+
+        <p class="mt-4 text-slate-500">
+          Everything you need to manage your property and grow your earnings.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <!-- Card 1 -->
+        <div class="group rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-teal-200 hover:shadow-2xl">
+          <div class="mb-6 h-1 w-12 rounded-full bg-teal-600"></div>
+
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-3xl transition group-hover:scale-110">
+            🏡
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Easy Listing
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-slate-500">
+            Create and publish your property in just a few minutes with our
+            streamlined hosting tools.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-emerald-200 hover:shadow-2xl">
+          <div class="mb-6 h-1 w-12 rounded-full bg-emerald-600"></div>
+
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-3xl transition group-hover:scale-110">
+            💳
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Secure Payments
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-slate-500">
+            Receive payouts securely and track earnings with complete
+            transparency.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-amber-200 hover:shadow-2xl">
+          <div class="mb-6 h-1 w-12 rounded-full bg-amber-500"></div>
+
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-3xl transition group-hover:scale-110">
+            🛡️
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Verified Guests
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-slate-500">
+            Welcome trusted travelers with verified profiles and booking
+            history.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="group rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-violet-200 hover:shadow-2xl">
+          <div class="mb-6 h-1 w-12 rounded-full bg-violet-600"></div>
+
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-50 text-3xl transition group-hover:scale-110">
+            📞
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            24/7 Support
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-slate-500">
+            Get help whenever you need it from our dedicated hosting support
+            team.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-24">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mb-16 text-center">
+        <h2 class="mt-4 text-4xl font-bold text-slate-900">
+          Hosting is simple
+        </h2>
+
+        <p class="mt-4 text-slate-500">
+          Create your listing and start earning in minutes.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <!-- Step 1 -->
+        <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 transition hover:-translate-y-2 hover:shadow-xl">
+          <span class="absolute top-4 right-6 text-6xl font-bold text-slate-100">
+            01
+          </span>
+
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-3xl">
+            🏡
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Create Listing
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Add your property details and showcase what makes it unique.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 transition hover:-translate-y-2 hover:shadow-xl">
+          <span class="absolute top-4 right-6 text-6xl font-bold text-slate-100">
+            02
+          </span>
+
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-3xl">
+            📸
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Upload Photos
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            High-quality photos attract more guests and bookings.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 transition hover:-translate-y-2 hover:shadow-xl">
+          <span class="absolute top-4 right-6 text-6xl font-bold text-slate-100">
+            03
+          </span>
+
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-3xl">
+            💰
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Set Pricing
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Choose your nightly rate and availability preferences.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 transition hover:-translate-y-2 hover:shadow-xl">
+          <span class="absolute top-4 right-6 text-6xl font-bold text-slate-100">
+            04
+          </span>
+
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-50 text-3xl">
+            🚀
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Start Earning
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Welcome guests and grow your hosting income.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-slate-50">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mb-16 text-center">
+        <h2 class="mt-4 text-4xl font-bold text-slate-900">
+          What can you host?
+        </h2>
+
+        <p class="mt-4 text-slate-500">
+          From cozy cabins to luxury villas, welcome guests to unique stays.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Apartment -->
+        <div class="group cursor-pointer rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-teal-200 hover:shadow-2xl">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-50 text-4xl transition group-hover:scale-110">
+            🏢
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">Apartment</h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Perfect for city travelers and business stays.
+          </p>
+
+          <span class="mt-6 inline-flex items-center text-sm font-medium text-teal-700">
+            Learn More →
+          </span>
+        </div>
+
+        <!-- Beach House -->
+        <div class="group cursor-pointer rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-teal-200 hover:shadow-2xl">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-50 text-4xl transition group-hover:scale-110">
+            🏖️
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Beach House
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Coastal escapes with ocean views and fresh air.
+          </p>
+
+          <span class="mt-6 inline-flex items-center text-sm font-medium text-teal-700">
+            Learn More →
+          </span>
+        </div>
+
+        <!-- Villa -->
+        <div class="group cursor-pointer rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-teal-200 hover:shadow-2xl">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-4xl transition group-hover:scale-110">
+            🏡
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">Villa</h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Spacious luxury stays for families and groups.
+          </p>
+
+          <span class="mt-6 inline-flex items-center text-sm font-medium text-teal-700">
+            Learn More →
+          </span>
+        </div>
+
+        <!-- Cabin -->
+        <div class="group cursor-pointer rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-teal-200 hover:shadow-2xl">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-4xl transition group-hover:scale-110">
+            🌲
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">Cabin</h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Nature-inspired retreats surrounded by forests.
+          </p>
+
+          <span class="mt-6 inline-flex items-center text-sm font-medium text-teal-700">
+            Learn More →
+          </span>
+        </div>
+
+        <!-- Farm House -->
+        <div class="group cursor-pointer rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-teal-200 hover:shadow-2xl">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-lime-50 text-4xl transition group-hover:scale-110">
+            🚜
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Farm House
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Relax in peaceful countryside surroundings.
+          </p>
+
+          <span class="mt-6 inline-flex items-center text-sm font-medium text-teal-700">
+            Learn More →
+          </span>
+        </div>
+
+        <!-- Luxury -->
+        <div class="group cursor-pointer rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-teal-200 hover:shadow-2xl">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-50 text-4xl transition group-hover:scale-110">
+            ✨
+          </div>
+
+          <h3 class="mt-6 text-xl font-semibold text-slate-800">
+            Luxury Home
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Premium experiences with world-class comfort.
+          </p>
+
+          <span class="mt-6 inline-flex items-center text-sm font-medium text-teal-700">
+            Learn More →
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-gradient-to-br from-teal-700 via-teal-800 to-slate-900 py-28 text-white">
+    <!-- Background Effects -->
+    <div class="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
+
+    <div class="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-teal-400/10 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-4xl px-6 text-center">
+      <span class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur">
+        Start Hosting Today
+      </span>
+
+      <h2 class="mt-6 text-5xl font-bold tracking-tight">
+        Turn your property into income
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-teal-100">
+        Join thousands of hosts who earn extra income by welcoming travelers
+        from around the world.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-teal-100">
+        <span>✓ Free to list</span>
+        <span>✓ Secure payments</span>
+        <span>✓ 24/7 support</span>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/footer') %>
+</body>
+
+</html>

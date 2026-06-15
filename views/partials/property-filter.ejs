@@ -1,0 +1,17 @@
+<!-- Property Filters -->
+
+<!-- created a array to reduce code  -->
+<% const filterName = ["All", "Villas", "Apartments", "Cabins", "Farm Houses",
+"Beach Houses", "Tree Houses"]; %>
+
+<!-- button container -->
+<section class="mx-auto max-w-7xl px-6">
+  <div class="flex justify-center gap-3 overflow-x-auto pb-6">
+    <!-- applying for of loop to iterate array -->
+    <%for(let item of filterName){%>
+    <button
+      class="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm cursor-pointer hover:bg-teal-700 hover:text-white transition-all"
+    > <%= item%> </button>
+    <%}%>
+  </div>
+</section>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('../partials/head') %>
+  <title>Contact Us | stayFinder</title>
+</head>
+
+<body class="bg-slate-50 min-h-screen flex flex-col">
+  <%- include('../partials/navbar') %>
+
+  <main class="flex-grow">
+    <!-- Hero -->
+    <div class="max-w-7xl mx-auto">
+        <%- include('../partials/header-container',{
+            headerTitle : "Contact stayFinder",
+            headerDesc : "Have questions about bookings, hosting, payments, or anything else? Our team is here to help."}) %>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="py-20">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-3 gap-10">
+
+          <!-- Contact Info -->
+          <div class="space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+              <div class="text-4xl">📧</div>
+
+              <h3 class="mt-4 text-xl font-bold text-slate-900">
+                Email Us
+              </h3>
+
+              <p class="mt-2 text-slate-600">
+                support@stayfinder.com
+              </p>
+
+              <p class="text-slate-600">
+                hosts@stayfinder.com
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+              <div class="text-4xl">📞</div>
+
+              <h3 class="mt-4 text-xl font-bold text-slate-900">
+                Call Us
+              </h3>
+
+              <p class="mt-2 text-slate-600">
+                +91 98765 43210
+              </p>
+
+              <p class="text-slate-600">
+                Mon - Fri (9 AM - 6 PM)
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+              <div class="text-4xl">📍</div>
+
+              <h3 class="mt-4 text-xl font-bold text-slate-900">
+                Office Address
+              </h3>
+
+              <p class="mt-2 text-slate-600">
+                stayFinder Headquarters
+              </p>
+
+              <p class="text-slate-600">
+                Bengaluru, Karnataka, India
+              </p>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-2">
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+              <h2 class="text-3xl font-bold text-slate-900">
+                Send Us a Message
+              </h2>
+
+              <p class="mt-2 text-slate-500">
+                Fill out the form below and we'll get back to you within 24
+                hours.
+              </p>
+
+              <form action="/contact" method="POST" class="mt-8 space-y-6">
+                <div class="grid md:grid-cols-2 gap-5">
+                  <div>
+                    <label for="fullName" class="block text-sm font-medium text-slate-700 mb-2">
+                      Full Name
+                    </label>
+
+                    <input type="text" id="fullName" name="fullName" placeholder="John Doe" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+                  </div>
+
+                  <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700 mb-2">
+                      Email Address
+                    </label>
+
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                  <div>
+                    <label for="phone" class="block text-sm font-medium text-slate-700 mb-2">
+                      Phone Number
+                    </label>
+
+                    <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+                  </div>
+
+                  <div>
+                    <label for="subject" class="block text-sm font-medium text-slate-700 mb-2">
+                      Subject
+                    </label>
+
+                    <input type="text" id="subject" name="subject" placeholder="Booking Issue" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="message" class="block text-sm font-medium text-slate-700 mb-2">
+                    Message
+                  </label>
+
+                  <textarea id="message" name="message" rows="6" placeholder="Tell us how we can help..." required class="w-full rounded-xl border border-slate-300 px-4 py-3 resize-none focus:border-teal-600 focus:ring-4 focus:ring-teal-100 focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full rounded-2xl bg-teal-700 py-4 text-lg font-semibold text-white transition hover:bg-teal-800">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+
+</html>

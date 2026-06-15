@@ -1,0 +1,22 @@
+<!-- Error Container -->
+<% if (typeof errors !=undefined &&  errors && errors.length > 0) { %>
+<div id="error-box" class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4">
+
+  <div class="mb-2 flex items-start justify-between">
+    <h3 class="font-semibold text-red-700">
+      Please fix the following errors:
+    </h3>
+
+    <button type="button" onclick="document.getElementById('error-box').remove()" class="ml-4 rounded-full p-1 text-red-500 transition hover:bg-red-100 hover:text-red-700" aria-label="Close">
+      ✕
+    </button>
+  </div>
+
+  <ul class="list-inside list-disc space-y-1 text-sm text-red-600">
+    <% errors.forEach(error => { %>
+    <li><%= error %></li>
+    <% }) %>
+  </ul>
+
+</div>
+<% } %>
